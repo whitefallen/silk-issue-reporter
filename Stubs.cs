@@ -3,6 +3,7 @@
 using System;
 using System.Collections.Generic;
 using System.Reflection;
+using System.Text.RegularExpressions;
 
 namespace BepInEx
 {
@@ -25,6 +26,7 @@ namespace BepInEx
     {
         public class ManualLogSource
         {
+            public void LogDebug(object message) { }
             public void LogInfo(object message) { }
             public void LogWarning(object message) { }
             public void LogError(object message) { }
@@ -74,6 +76,7 @@ namespace UnityEngine
         public static GameObject Find(string name) => null;
         public T GetComponent<T>() => default(T);
         public T AddComponent<T>() => default(T);
+        public T[] GetComponents<T>() => new T[0];
     }
 
     public class Transform
@@ -135,5 +138,19 @@ namespace UnityEngine
             Single,
             Additive
         }
+    }
+}
+
+namespace System.Text.RegularExpressions
+{
+    public static class Regex
+    {
+        public static bool IsMatch(string input, string pattern, RegexOptions options = RegexOptions.None) => false;
+    }
+
+    public enum RegexOptions
+    {
+        None,
+        IgnoreCase
     }
 }

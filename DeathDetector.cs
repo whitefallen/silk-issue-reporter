@@ -135,48 +135,47 @@ namespace SilkIssueReporter
 
         private DeathCause? DetectHazardType(string name, string tag)
         {
-            // Environmental hazards
-            if (name.Contains("spike") || tag.Contains("spike"))
-                return DeathCause.Spikes;
-                
-            if (name.Contains("acid") || tag.Contains("acid"))
-                return DeathCause.Acid;
-                
-            if (name.Contains("magma") || name.Contains("lava") || tag.Contains("lava"))
-                return DeathCause.Magma;
-                
-            if (name.Contains("cold") || name.Contains("ice") || name.Contains("freeze"))
-                return DeathCause.Cold;
-                
-            if (name.Contains("poison") || tag.Contains("poison"))
-                return DeathCause.Poison;
-                
-            if (name.Contains("electric") || name.Contains("shock"))
-                return DeathCause.Electricity;
-                
-            if (name.Contains("thorn") || tag.Contains("thorn"))
-                return DeathCause.Thorns;
-                
-            if (name.Contains("water") && tag.Contains("kill"))
-                return DeathCause.Drowning;
-
-            // Enemy types
-            if (tag.Contains("enemy") || tag.Contains("hostile"))
+            // Use the new intelligent inference system instead of hardcoded lookups
+            try
             {
-                if (name.Contains("boss"))
-                    return DeathCause.Boss;
-                else if (name.Contains("fly") || name.Contains("air"))
-                    return DeathCause.FlyingEnemy;
-                else if (name.Contains("elite") || name.Contains("strong"))
-                    return DeathCause.EliteEnemy;
-                else
-                    return DeathCause.BasicEnemy;
+                // Create a mock object for analysis
+                var mockObject = new { Name = name, Tag = tag };
+                
+                var inferredCause = DeathCauseInferencer.InferDeathCause(
+                    mockObject, 
+                    methodName: "", 
+                    locationContext: GetCurrentLocation()
+                );
+
+                return inferredCause != DeathCause.Unknown ? inferredCause : null;
             }
+            catch (Exception ex)
+            {
+                logger.LogWarning($"Error using death cause inferencer: {ex.Message}");
+                
+                // Fallback to simple pattern matching
+                return InferFromNameAndTag(name, tag);
+            }
+        }
 
-            // Critters
-            if (name.Contains("critter") || name.Contains("bug") || name.Contains("insect"))
-                return DeathCause.Critters;
-
+        private DeathCause? InferFromNameAndTag(string name, string tag)
+        {
+            // Simplified fallback inference
+            var text = $"{name} {tag}".ToLower();
+            
+            if (text.Contains("spike") || text.Contains("thorn")) return DeathCause.Spikes;
+            if (text.Contains("acid") || text.Contains("poison")) return DeathCause.Acid;
+            if (text.Contains("lava") || text.Contains("magma")) return DeathCause.Magma;
+            if (text.Contains("cold") || text.Contains("ice")) return DeathCause.Cold;
+            if (text.Contains("electric") || text.Contains("shock")) return DeathCause.Electricity;
+            
+            if (text.Contains("enemy") || text.Contains("hostile"))
+            {
+                if (text.Contains("boss")) return DeathCause.Boss;
+                if (text.Contains("fly") || text.Contains("air")) return DeathCause.FlyingEnemy;
+                return DeathCause.BasicEnemy;
+            }
+            
             return null;
         }
 

@@ -214,21 +214,40 @@ namespace SilkIssueReporter
         {
             try
             {
-                // Try to determine cause from the instance and method context
+                // Use the intelligent death cause inferencer
+                var location = GetDeathLocation(instance);
+                var cause = DeathCauseInferencer.InferDeathCause(instance, method.Name, location);
+                
+                if (cause != DeathCause.Unknown)
+                    return cause;
+
+                // Fallback to basic method name analysis
+                return FallbackDeathCauseAnalysis(instance, method);
+            }
+            catch (Exception ex)
+            {
+                logger?.LogWarning($"Error determining death cause: {ex.Message}");
+                return DeathCause.Unknown;
+            }
+        }
+
+        private static DeathCause FallbackDeathCauseAnalysis(object instance, MethodBase method)
+        {
+            try
+            {
+                // Simple analysis as fallback
                 var methodName = method.Name.ToLower();
-                
-                // Check for environmental causes first
-                if (methodName.Contains("spike")) return DeathCause.Spikes;
-                if (methodName.Contains("acid")) return DeathCause.Acid;
-                if (methodName.Contains("lava") || methodName.Contains("magma")) return DeathCause.Magma;
-                if (methodName.Contains("cold") || methodName.Contains("freeze")) return DeathCause.Cold;
-                if (methodName.Contains("fall")) return DeathCause.FallingDamage;
-                
-                // Check instance type for more clues
                 var instanceType = instance.GetType().Name.ToLower();
+
+                // Method name patterns
+                if (methodName.Contains("fall")) return DeathCause.FallingDamage;
+                if (methodName.Contains("explode") || methodName.Contains("blast")) return DeathCause.Explosion;
+                
+                // Instance type patterns
                 if (instanceType.Contains("enemy")) return DeathCause.BasicEnemy;
                 if (instanceType.Contains("boss")) return DeathCause.Boss;
-                
+                if (instanceType.Contains("hazard") || instanceType.Contains("trap")) return DeathCause.Trap;
+
                 return DeathCause.Unknown;
             }
             catch

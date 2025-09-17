@@ -123,19 +123,25 @@ The `DeathDetector.cs` class handles automatic death cause detection. You can ex
 
 ### Death Detection Methods
 
-The mod uses a multi-layered approach for reliable death detection:
+The mod uses a multi-layered approach with intelligent pattern recognition:
 
 1. **Primary: Harmony Patching** - Intercepts game method calls related to death, damage, and health
    - Automatically finds and patches methods with names like "Die", "Death", "Kill", "TakeDamage"
-   - Provides the most accurate death detection by hooking directly into game logic
+   - Uses intelligent inference system to categorize death causes dynamically
    - Extracts death cause information from method context and parameters
 
-2. **Fallback: Collision Detection** - MonoBehaviour components for real-time collision monitoring
+2. **Intelligent Death Cause Inference** - AI-powered categorization system
+   - Analyzes object names, types, tags, and method contexts using pattern recognition
+   - Uses regex-based environmental and enemy detection without hardcoded lookup tables
+   - Automatically categorizes death sources into environmental hazards, enemy types, and boss battles
+   - Learns from object component analysis and location context
+
+3. **Fallback: Collision Detection** - MonoBehaviour components for real-time collision monitoring
    - Used when Harmony patching fails or as supplementary detection
    - Monitors player collisions with hazardous objects
    - Detects environmental deaths through Unity's physics system
 
-This dual approach ensures maximum compatibility and reliability across different game scenarios.
+This intelligent approach eliminates the need for maintaining hardcoded death source tables, making the mod more adaptable to new content and game updates.
 
 ## Contributing
 
