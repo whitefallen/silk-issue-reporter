@@ -118,8 +118,24 @@ The `DeathDetector.cs` class handles automatic death cause detection. You can ex
 
 - **Framework**: BepInEx 5.4.21+
 - **Target**: .NET Standard 2.0
-- **Dependencies**: Newtonsoft.Json
+- **Dependencies**: Newtonsoft.Json, HarmonyX
 - **Game Compatibility**: Hollow Knight Silksong (when released)
+
+### Death Detection Methods
+
+The mod uses a multi-layered approach for reliable death detection:
+
+1. **Primary: Harmony Patching** - Intercepts game method calls related to death, damage, and health
+   - Automatically finds and patches methods with names like "Die", "Death", "Kill", "TakeDamage"
+   - Provides the most accurate death detection by hooking directly into game logic
+   - Extracts death cause information from method context and parameters
+
+2. **Fallback: Collision Detection** - MonoBehaviour components for real-time collision monitoring
+   - Used when Harmony patching fails or as supplementary detection
+   - Monitors player collisions with hazardous objects
+   - Detects environmental deaths through Unity's physics system
+
+This dual approach ensures maximum compatibility and reliability across different game scenarios.
 
 ## Contributing
 

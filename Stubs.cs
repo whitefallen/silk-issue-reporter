@@ -1,5 +1,9 @@
 // Stub interfaces for compilation - these will be replaced by actual BepInEx/Unity at runtime
 
+using System;
+using System.Collections.Generic;
+using System.Reflection;
+
 namespace BepInEx
 {
     public class BaseUnityPlugin
@@ -28,6 +32,21 @@ namespace BepInEx
     }
 }
 
+namespace HarmonyLib
+{
+    public class Harmony
+    {
+        public Harmony(string id) { }
+        public void PatchAll(Type type) { }
+    }
+
+    public class HarmonyPatch : Attribute
+    {
+        public HarmonyPatch() { }
+        public HarmonyPatch(Type declaringType, string methodName) { }
+    }
+}
+
 namespace UnityEngine
 {
     public class MonoBehaviour
@@ -50,6 +69,7 @@ namespace UnityEngine
         public string name { get; set; }
         public string tag { get; set; }
         public bool activeInHierarchy { get; set; }
+        public SceneManagement.Scene scene { get; set; }
         public static GameObject FindWithTag(string tag) => null;
         public static GameObject Find(string name) => null;
         public T GetComponent<T>() => default(T);

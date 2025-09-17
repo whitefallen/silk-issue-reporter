@@ -21,6 +21,7 @@ namespace SilkIssueReporter
         private DeathTracker deathTracker;
         private ConsoleCommands consoleCommands;
         private string saveDataPath;
+        private bool harmonyInitialized = false;
 
         private void Awake()
         {
@@ -45,8 +46,26 @@ namespace SilkIssueReporter
 
             Logger.LogInfo($"Plugin {PluginName} is loaded!");
 
-            // Subscribe to game events
+            // Initialize Harmony patches for death detection
+            InitializeHarmonyPatches();
+
+            // Subscribe to game events (fallback method)
             SubscribeToEvents();
+        }
+
+        private void InitializeHarmonyPatches()
+        {
+            try
+            {
+                DeathPatches.Initialize(deathTracker, Logger);
+                harmonyInitialized = true;
+                Logger.LogInfo("Harmony-based death detection initialized");
+            }
+            catch (Exception ex)
+            {
+                Logger.LogError($"Failed to initialize Harmony patches: {ex}");
+                Logger.LogInfo("Falling back to collision-based death detection");
+            }
         }
 
         private void SubscribeToEvents()
@@ -61,14 +80,17 @@ namespace SilkIssueReporter
         {
             Logger.LogInfo($"Scene loaded: {scene.name}");
             
-            // Try to find and hook into player death events
-            HookPlayerEvents();
+            // If Harmony patches failed, fall back to collision detection
+            if (!harmonyInitialized)
+            {
+                HookPlayerEvents();
+            }
         }
 
         private void HookPlayerEvents()
         {
-            // This will need to be updated when Silksong is released and we know the actual class names
-            // For now, we'll create a system that can be easily adapted
+            // Fallback collision-based detection when Harmony patches aren't available
+            Logger.LogInfo("Setting up fallback collision-based death detection");
             
             try
             {
@@ -99,7 +121,7 @@ namespace SilkIssueReporter
                 }
                 else
                 {
-                    Logger.LogWarning("Could not find player object");
+                    Logger.LogWarning("Could not find player object for fallback detection");
                 }
             }
             catch (Exception ex)
