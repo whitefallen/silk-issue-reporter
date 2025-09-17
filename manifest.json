@@ -1,0 +1,9 @@
+{
+  "name": "SilkIssueReporter",
+  "version_number": "1.0.0",
+  "website_url": "https://github.com/whitefallen/silk-issue-reporter",
+  "description": "A Hollow Knight Silksong Mod that tracks where you skill issue is present, boss, environment, enemies. If you can die from it - we can track it.",
+  "dependencies": [
+    "BepInEx-BepInExPack-5.4.2100"
+  ]
+}

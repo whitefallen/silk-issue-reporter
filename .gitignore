@@ -1,0 +1,25 @@
+# Build artifacts
+bin/
+obj/
+*.dll
+*.pdb
+
+# IDE files
+.vs/
+.vscode/
+*.user
+*.suo
+
+# Temporary files
+*.tmp
+*.temp
+
+# BepInEx specific
+*.dll.mdb
+
+# Unity specific
+*.meta
+
+# Package files
+*.zip
+*.rar
