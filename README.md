@@ -123,25 +123,31 @@ The `DeathDetector.cs` class handles automatic death cause detection. You can ex
 
 ### Death Detection Methods
 
-The mod uses a multi-layered approach with intelligent pattern recognition:
+The mod uses a multi-layered approach based on established Hollow Knight modding patterns:
 
-1. **Primary: Harmony Patching** - Intercepts game method calls related to death, damage, and health
+1. **Primary: Silksong-Specific Detection** - Uses actual game systems for accurate death tracking
+   - **Health Manager Patches**: Hooks into the game's health management system
+   - **Hazard Enum Detection**: Reads environmental hazard data from game enums
+   - **PlayMaker FSM Integration**: Extracts enemy attack data from Finite State Machines
+   - Based on proven patterns from existing Hollow Knight mods
+
+2. **Secondary: Generic Harmony Patching** - Fallback system for unknown scenarios
    - Automatically finds and patches methods with names like "Die", "Death", "Kill", "TakeDamage"
    - Uses intelligent inference system to categorize death causes dynamically
    - Extracts death cause information from method context and parameters
 
-2. **Intelligent Death Cause Inference** - AI-powered categorization system
+3. **Intelligent Death Cause Inference** - AI-powered categorization system
    - Analyzes object names, types, tags, and method contexts using pattern recognition
    - Uses regex-based environmental and enemy detection without hardcoded lookup tables
    - Automatically categorizes death sources into environmental hazards, enemy types, and boss battles
    - Learns from object component analysis and location context
 
-3. **Fallback: Collision Detection** - MonoBehaviour components for real-time collision monitoring
+4. **Fallback: Collision Detection** - MonoBehaviour components for real-time collision monitoring
    - Used when Harmony patching fails or as supplementary detection
    - Monitors player collisions with hazardous objects
    - Detects environmental deaths through Unity's physics system
 
-This intelligent approach eliminates the need for maintaining hardcoded death source tables, making the mod more adaptable to new content and game updates.
+This approach leverages the established architecture of Hollow Knight/Silksong, using the game's native data structures (enums for hazards, FSMs for enemies) for maximum accuracy and compatibility.
 
 ## Contributing
 

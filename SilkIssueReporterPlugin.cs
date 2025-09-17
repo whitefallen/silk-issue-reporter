@@ -57,9 +57,14 @@ namespace SilkIssueReporter
         {
             try
             {
+                // Initialize Silksong-specific death detection (primary method)
+                SilksongDeathDetection.Initialize(deathTracker, Logger);
+                
+                // Initialize generic fallback patches
                 DeathPatches.Initialize(deathTracker, Logger);
+                
                 harmonyInitialized = true;
-                Logger.LogInfo("Harmony-based death detection initialized");
+                Logger.LogInfo("Silksong-specific and generic death detection initialized");
             }
             catch (Exception ex)
             {
