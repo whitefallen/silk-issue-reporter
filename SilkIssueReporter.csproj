@@ -1,0 +1,22 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <TargetFramework>netstandard2.0</TargetFramework>
+    <LangVersion>latest</LangVersion>
+    <AllowUnsafeBlocks>true</AllowUnsafeBlocks>
+    <AssemblyTitle>Silk Issue Reporter</AssemblyTitle>
+    <AssemblyDescription>A Hollow Knight Silksong Mod that tracks death statistics</AssemblyDescription>
+    <AssemblyProduct>SilkIssueReporter</AssemblyProduct>
+    <AssemblyVersion>1.0.0.0</AssemblyVersion>
+    <FileVersion>1.0.0.0</FileVersion>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <PackageReference Include="Newtonsoft.Json" Version="13.0.3" />
+    <PackageReference Include="HarmonyX" Version="2.10.2" />
+  </ItemGroup>
+
+  <!-- BepInEx and Unity references will be resolved at runtime -->
+  <!-- These are just for compilation - users will have BepInEx installed -->
+  
+</Project>

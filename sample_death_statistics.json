@@ -1,0 +1,64 @@
+{
+  "SaveFileStats": {
+    "SaveSlot_1": {
+      "DeathCounts": {
+        "Spikes": 45,
+        "BasicEnemy": 23,
+        "Boss": 18,
+        "Acid": 15,
+        "FallingDamage": 12,
+        "FlyingEnemy": 8,
+        "Magma": 6,
+        "EliteEnemy": 4,
+        "Cold": 3,
+        "Critters": 2
+      },
+      "LocationDeaths": {
+        "Crystal_Caves": {
+          "Spikes": 25,
+          "Acid": 10,
+          "BasicEnemy": 8
+        },
+        "Molten_Core": {
+          "Magma": 6,
+          "Boss": 5,
+          "FallingDamage": 3
+        },
+        "Sky_Gardens": {
+          "FlyingEnemy": 8,
+          "FallingDamage": 9,
+          "Boss": 4
+        },
+        "Frozen_Wastes": {
+          "Cold": 3,
+          "Spikes": 8,
+          "EliteEnemy": 2
+        }
+      },
+      "DeathHistory": [
+        {
+          "Timestamp": "2024-09-17T10:30:15Z",
+          "Cause": "Spikes",
+          "Location": "Crystal_Caves",
+          "AdditionalInfo": "Collision with spike_trap_01",
+          "EnemyName": "",
+          "EnvironmentType": "Underground"
+        },
+        {
+          "Timestamp": "2024-09-17T10:45:22Z",
+          "Cause": "Boss",
+          "Location": "Molten_Core",
+          "AdditionalInfo": "Death during boss fight",
+          "EnemyName": "Lava_Guardian",
+          "EnvironmentType": "Volcanic"
+        }
+      ],
+      "TotalDeaths": 136,
+      "FirstDeath": "2024-09-15T14:20:00Z",
+      "LastDeath": "2024-09-17T10:45:22Z"
+    }
+  },
+  "TotalDeathsAllSaves": 136,
+  "StatisticsStarted": "2024-09-15T14:15:00Z",
+  "ModVersion": "1.0.0"
+}
